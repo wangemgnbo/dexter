@@ -16,7 +16,7 @@ import { classifyError, isNonRetryableError } from '@/utils/errors';
 import { resolveProvider, getProviderById } from '@/providers';
 
 export const DEFAULT_PROVIDER = 'openai';
-export const DEFAULT_MODEL = 'gpt-5.4';
+export const DEFAULT_MODEL = 'gpt-5.2';
 
 /**
  * Gets the fast model variant for the given provider.
@@ -134,12 +134,14 @@ const MODEL_FACTORIES: Record<string, ModelFactory> = {
     }),
 };
 
-const DEFAULT_FACTORY: ModelFactory = (name, opts) =>
-  new ChatOpenAI({
-    model: name,
-    ...opts,
-    apiKey: getApiKey('OPENAI_API_KEY'),
-  });
+const DEFAULT_FACTORY: ModelFactory = (name, opts) => new ChatOpenAI({
+  model: name,
+  ...opts,
+  apiKey: getApiKey('OPENAI_API_KEY'),
+  ...(process.env.OPENAI_BASE_URL
+    ? { configuration: { baseURL: process.env.OPENAI_BASE_URL } }
+    : {}),
+});
 
 export function getChatModel(
   modelName: string = DEFAULT_MODEL,

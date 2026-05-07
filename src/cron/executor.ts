@@ -1,4 +1,4 @@
-import { appendFileSync } from 'node:fs';
+﻿import { appendFileSync } from 'node:fs';
 import { runAgentForMessage } from '../gateway/agent-runner.js';
 import {
   evaluateSuppression,
@@ -24,11 +24,11 @@ function debugLog(msg: string) {
 const suppressionStates = new Map<string, SuppressionState>();
 
 const BACKOFF_SCHEDULE_MS = [
-  30_000,      // 1st error → 30s
-  60_000,      // 2nd → 1 min
-  5 * 60_000,  // 3rd → 5 min
-  15 * 60_000, // 4th → 15 min
-  60 * 60_000, // 5th+ → 60 min
+  30_000,      // 1st error 鈫?30s
+  60_000,      // 2nd 鈫?1 min
+  5 * 60_000,  // 3rd 鈫?5 min
+  15 * 60_000, // 4th 鈫?15 min
+  60 * 60_000, // 5th+ 鈫?60 min
 ];
 
 const MAX_AT_RETRIES = 3;
@@ -125,7 +125,7 @@ export async function executeCronJob(
   }
 
   // 3. Resolve model
-  const model = job.payload.model ?? (getSetting('modelId', 'gpt-5.4') as string);
+  const model = job.payload.model ?? (getSetting('modelId', 'gpt-5.2') as string);
   const modelProvider = job.payload.modelProvider ?? (getSetting('provider', 'openai') as string);
 
   // 4. Build query
@@ -133,7 +133,7 @@ export async function executeCronJob(
   if (job.fulfillment === 'ask') {
     query += '\n\nIf you find something noteworthy, also ask the user if they want to continue monitoring this.';
   }
-  query += `\n\n## Instructions\n- If the condition has NOT been met, you MUST respond with exactly: ${HEARTBEAT_OK_TOKEN}\n- Do NOT send a status update or progress report — the user only wants to hear when the condition IS met\n- Do NOT say things like "no action needed", "still below target", "not yet" — just respond ${HEARTBEAT_OK_TOKEN}\n- Only respond with a real message when there is something actionable to report\n- Keep alerts brief and focused — lead with the key finding`;
+  query += `\n\n## Instructions\n- If the condition has NOT been met, you MUST respond with exactly: ${HEARTBEAT_OK_TOKEN}\n- Do NOT send a status update or progress report 鈥?the user only wants to hear when the condition IS met\n- Do NOT say things like "no action needed", "still below target", "not yet" 鈥?just respond ${HEARTBEAT_OK_TOKEN}\n- Only respond with a real message when there is something actionable to report\n- Keep alerts brief and focused 鈥?lead with the key finding`;
 
   // 5. Run agent
   let answer: string;
@@ -253,3 +253,4 @@ function handleJobError(job: CronJob, store: CronStore, err: unknown, startedAt:
   job.updatedAtMs = Date.now();
   saveCronStore(store);
 }
+

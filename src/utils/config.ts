@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'fs';
+﻿import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { dirname } from 'path';
 import { dexterPath } from './paths.js';
 
@@ -6,7 +6,6 @@ const SETTINGS_FILE = dexterPath('settings.json');
 
 // Map legacy model IDs to provider IDs for migration
 const MODEL_TO_PROVIDER_MAP: Record<string, string> = {
-  'gpt-5.4': 'openai',
   'gpt-5.2': 'openai',
   'claude-sonnet-4-5': 'anthropic',
   'gemini-3': 'google',
@@ -14,7 +13,7 @@ const MODEL_TO_PROVIDER_MAP: Record<string, string> = {
 
 // Deprecated model IDs to upgrade on load
 const DEPRECATED_MODEL_UPGRADES: Record<string, string> = {
-  'gpt-5.2': 'gpt-5.4',
+  
 };
 
 interface Config {
@@ -110,3 +109,4 @@ export function setSetting(key: string, value: unknown): boolean {
   
   return saveConfig(config);
 }
+

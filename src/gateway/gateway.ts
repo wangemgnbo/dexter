@@ -1,4 +1,4 @@
-import { createChannelManager } from './channels/manager.js';
+﻿import { createChannelManager } from './channels/manager.js';
 import { createWhatsAppPlugin } from './channels/whatsapp/plugin.js';
 import {
   assertOutboundAllowed,
@@ -157,7 +157,7 @@ async function handleInbound(cfg: GatewayConfig, inbound: WhatsAppInboundMessage
     }
 
     console.log(`Processing message with agent...`);
-    const model = getSetting('modelId', 'gpt-5.4') as string;
+    const model = getSetting('modelId', 'gpt-5.2') as string;
     const modelProvider = getSetting('provider', 'openai') as string;
 
     // If agent is already running for this session, enqueue for mid-run injection
@@ -238,4 +238,5 @@ export async function startGateway(params: { configPath?: string } = {}): Promis
     snapshot: () => manager.getSnapshot(),
   };
 }
+
 
